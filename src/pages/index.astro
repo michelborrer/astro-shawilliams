@@ -2,15 +2,14 @@
 import type { ImageMetadata } from 'astro';
 import Layout from '../layouts/Layout.astro';
 import SiteImage from '../components/SiteImage.astro';
+import VideoCard from '../components/VideoCard.astro';
 import heroGlassCeiling from '../assets/images/hero-glass-ceiling.jpg';
 import executiveCoach from '../assets/images/executive-coach.jpg';
-import sydneyHarbourBridge from '../assets/images/sydney-harbour-bridge.jpg';
 import videoDarkSide from '../assets/images/video-dark-side.jpg';
 import videoStrategy from '../assets/images/video-strategy.jpg';
 import videoEliteRowers from '../assets/images/video-elite-rowers.jpg';
 import { coachingPrograms } from '../data/coaching';
 import { videos } from '../data/videos';
-import { formatDuration, videoGuides } from '../data/video-guides';
 import { CALENDLY_URL } from '../lib/links';
 import NewsletterForm from '../components/NewsletterForm.astro';
 
@@ -45,173 +44,94 @@ const clientOrganisations = [
 
 /**
  * The positioning line stays on the hero either way.
- * Set this to false to restore the original hero, where that line is the H1.
+ * Set this to false to make that line the H1.
  */
 const serviceLedHero = true;
+const EyebrowTag = serviceLedHero ? 'h1' : 'p';
+const HeadlineTag = serviceLedHero ? 'p' : 'h1';
 ---
 
 <Layout schemaType="person">
-  <section class="relative overflow-hidden">
+  <section class="relative isolate flex items-center overflow-hidden min-h-[max(540px,82svh)]">
     <SiteImage
       src={heroGlassCeiling}
       alt="Glass ceiling viewed from below"
-      class="w-full h-[calc(100vh-80px)] min-h-[580px] object-cover"
+      class="absolute inset-0 -z-10 w-full h-full object-cover"
       loading="eager"
       fetchpriority="high"
     />
-    <div class="absolute inset-0 bg-gradient-to-b from-neutral-950/65 via-neutral-950/55 to-neutral-950/90"></div>
-    <div class="absolute inset-0 flex items-center">
-      <div class="max-w-7xl mx-auto px-6 w-full py-12">
-        {serviceLedHero ? (
-          <>
-            <h1 class="text-xs md:text-sm font-semibold tracking-[0.22em] uppercase text-brand mb-5 max-w-3xl leading-relaxed">
-              Executive Psychologist &amp; Trusted Advisor to CEOs
-            </h1>
-            <p class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white max-w-4xl leading-[1.08]">
-              What made you successful is now holding you back
-            </p>
-          </>
-        ) : (
-          <>
-            <p class="text-xs md:text-sm font-semibold tracking-[0.22em] uppercase text-brand mb-5">
-              Executive Psychologist &amp; Trusted Advisor to CEOs
-            </p>
-            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white max-w-4xl leading-[1.08]">
-              What made you successful is now holding you back
-            </h1>
-          </>
-        )}
-        <p class="mt-6 text-lg md:text-2xl text-neutral-200 leading-relaxed max-w-2xl">
-          For CEOs and C-suite leaders in Australia — I uncover the hidden derailers that traditional coaching misses.
-        </p>
-        <div class="mt-10 flex flex-wrap items-center gap-4">
-          <a
-            href={CALENDLY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-block bg-brand hover:bg-brand-hover text-neutral-950 font-semibold px-7 py-3.5 text-xs sm:text-sm tracking-[0.18em] uppercase transition-colors focus-ring"
-          >
-            Book a Complimentary Consultation
-          </a>
-          <a
-            href="/coaching/"
-            class="inline-block bg-neutral-950/50 backdrop-blur-sm border border-neutral-500 hover:border-brand text-white hover:text-brand font-semibold px-7 py-3.5 text-xs sm:text-sm tracking-[0.18em] uppercase transition-colors focus-ring"
-          >
-            Explore Coaching Programs
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-neutral-950 border-y border-neutral-800/80 py-10" aria-label="Organisations advised">
-    <div class="max-w-7xl mx-auto px-6">
-      <p class="text-center text-xs font-semibold tracking-[0.24em] uppercase text-brand mb-6">
-        20+ Years Advising Senior Leaders Across Australia&rsquo;s Most Demanding Organisations
+    <div class="absolute inset-0 -z-10 bg-neutral-950/65 md:bg-transparent md:bg-gradient-to-r md:from-neutral-950/95 md:via-neutral-950/75 md:to-neutral-950/20"></div>
+    <div class="max-w-7xl mx-auto px-6 w-full py-14">
+      <EyebrowTag class="eyebrow mb-5 max-w-3xl">
+        Executive Psychologist &amp; Trusted Advisor to CEOs
+      </EyebrowTag>
+      <HeadlineTag class="font-serif text-[2.625rem] sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white max-w-3xl leading-[1.08]">
+        What made you successful is now holding you back
+      </HeadlineTag>
+      <p class="mt-6 text-lg md:text-2xl text-neutral-100 leading-relaxed max-w-2xl">
+        For CEOs and C-suite leaders in Australia. I uncover the hidden derailers that traditional coaching misses.
       </p>
-      <ul class="flex flex-wrap justify-center items-center gap-x-8 gap-y-3 text-xs sm:text-sm tracking-[0.16em] uppercase text-neutral-400">
-        {clientOrganisations.map((org) => (
-          <li class="flex items-center gap-8">
-            <span class="hover:text-neutral-200 transition-colors">{org}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="relative">
-    <SiteImage
-      src={executiveCoach}
-      alt="Sharon Williams, executive coach"
-      class="w-full h-[55vh] md:h-[80vh] object-cover object-[70%_top]"
-    />
-    <div class="absolute inset-0 bg-gradient-to-r from-neutral-950/85 via-neutral-950/55 to-transparent"></div>
-    <div class="absolute inset-0 flex items-center">
-      <div class="max-w-7xl mx-auto px-6 w-full">
-        <div class="max-w-xl md:max-w-[50%] text-left">
-          <p class="text-xs font-semibold tracking-[0.22em] uppercase text-brand mb-4">
-            The Blind Spot at the Top
-          </p>
-          <blockquote class="font-serif text-3xl md:text-5xl leading-tight italic text-white">
-            &ldquo;At the top, your greatest challenge is the one you can&rsquo;t see.&rdquo;
-          </blockquote>
-          <a
-            href="/about-sharon/"
-            class="inline-block mt-10 bg-brand hover:bg-brand-hover text-neutral-950 font-semibold px-8 py-3.5 text-xs sm:text-sm tracking-[0.18em] uppercase transition-colors focus-ring"
-          >
-            About Sharon
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-neutral-950 py-24 md:py-28">
-    <div class="max-w-4xl mx-auto px-6 text-center space-y-6">
-      <p class="text-xs font-semibold tracking-[0.22em] uppercase text-brand">
-        Clinical Assessment, Not Conventional Coaching
-      </p>
-      <p class="font-serif text-2xl md:text-4xl leading-relaxed text-white">
-        Perfectionism and over-functioning are brilliant assets, until they become derailers.
-      </p>
-      <p class="font-serif text-xl md:text-3xl leading-relaxed text-neutral-300">
-        I help you identify and remove the self-sabotaging behaviours you can&rsquo;t see in yourself.
-      </p>
-      <div class="pt-4">
-        <a
-          href="/coaching/"
-          class="inline-flex items-center gap-2 text-brand text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase hover:text-brand-hover transition-colors focus-ring rounded-sm"
-        >
-          <span>Explore coaching programs</span>
-          <span aria-hidden="true">&rarr;</span>
+      <div class="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" class="btn btn-primary focus-ring">
+          Book a complimentary consultation
+        </a>
+        <a href="/coaching/" class="btn btn-outline bg-neutral-950/50 focus-ring">
+          Explore coaching programs
         </a>
       </div>
     </div>
   </section>
 
-  <section class="relative" aria-hidden="true">
-    <SiteImage
-      src={sydneyHarbourBridge}
-      alt=""
-      class="w-full h-[30vh] md:h-[48vh] object-cover"
-    />
-    <div class="absolute inset-0 bg-gradient-to-b from-neutral-950/60 via-neutral-950/35 to-neutral-900/90"></div>
+  <section class="bg-neutral-950 py-10 md:py-12" aria-labelledby="clients-heading">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 id="clients-heading" class="text-base text-neutral-300 mb-5">
+        20 years working with senior leaders at organisations including
+      </h2>
+      <ul class="flex flex-wrap justify-center gap-x-7 md:gap-x-10 gap-y-2 md:gap-y-3 font-serif text-lg md:text-xl text-neutral-100">
+        {clientOrganisations.map((org) => <li>{org}</li>)}
+      </ul>
+    </div>
   </section>
 
-  <section class="bg-neutral-900 py-24 md:py-28">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="max-w-3xl mb-14">
-        <p class="text-xs font-semibold tracking-[0.22em] uppercase text-brand mb-3">
-          Executive Advisory Programs
-        </p>
-        <h2 class="font-serif text-3xl md:text-5xl text-white">
-          Three Ways We Work Together
-        </h2>
+  {/* Phones: photo first, words underneath. From md up the quote sits beside her on the photo. */}
+  <section class="relative bg-neutral-950">
+    <SiteImage
+      src={executiveCoach}
+      alt="Sharon Williams, executive coach"
+      class="w-full h-[360px] md:h-[72vh] md:min-h-[480px] object-cover object-[70%_top]"
+    />
+    <div class="hidden md:block absolute inset-0 bg-gradient-to-r from-neutral-950/90 via-neutral-950/55 to-transparent"></div>
+    <div class="md:absolute md:inset-0 md:flex md:items-center">
+      <div class="max-w-7xl mx-auto px-6 py-10 md:py-0 w-full">
+        <div class="md:max-w-[48%]">
+          <blockquote class="font-serif text-3xl md:text-5xl leading-tight italic text-white">
+            &ldquo;At the top, your greatest challenge is the one you can&rsquo;t see.&rdquo;
+          </blockquote>
+          <p class="mt-6 text-lg text-neutral-200 leading-relaxed">
+            Perfectionism and over-functioning are brilliant assets, until they become derailers. I help you
+            identify and remove the self-sabotaging behaviours you can&rsquo;t see in yourself.
+          </p>
+          <a href="/about-sharon/" class="btn btn-outline mt-8 w-full sm:w-auto focus-ring">About Sharon</a>
+        </div>
       </div>
-      <div class="grid gap-8 md:grid-cols-3">
-        {coachingPrograms.map((program, idx) => (
-          <article class="group relative bg-neutral-950 border border-neutral-800 hover:border-brand/70 transition-colors p-8 md:p-10 flex flex-col">
-            <div class="flex items-center justify-between gap-4 mb-6">
-              <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand">
-                {program.hub.eyebrow}
-              </span>
-              <span class="font-serif text-sm text-neutral-500">0{idx + 1}</span>
-            </div>
-            <h3 class="font-serif text-2xl md:text-3xl text-white mb-4 group-hover:text-brand transition-colors">
-              {program.shortTitle}
-            </h3>
-            <p class="text-neutral-300 leading-relaxed flex-1">
-              {program.subtitle}
-            </p>
-            <div class="mt-6 pt-6 border-t border-neutral-800/80 text-sm text-neutral-400">
-              <span class="text-xs tracking-widest uppercase text-neutral-500 block mb-1">Suited to</span>
-              {program.hub.suitedTo}
-            </div>
+    </div>
+  </section>
+
+  <section class="on-paper py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="font-serif text-3xl md:text-5xl text-neutral-950 mb-10 md:mb-14">Three ways we work together</h2>
+      <div class="grid md:grid-cols-3 gap-y-10 md:gap-x-12">
+        {coachingPrograms.map((program) => (
+          <article class="relative border-t-2 border-newsletter pt-6 flex flex-col">
+            <p class="font-semibold text-newsletter">{program.hub.eyebrow}</p>
+            <h3 class="font-serif text-2xl md:text-3xl text-neutral-950 mt-2">{program.shortTitle}</h3>
+            <p class="mt-4 text-lg leading-relaxed">{program.subtitle}</p>
             <a
               href={`/coaching/${program.slug}/`}
-              class="inline-block mt-8 self-start bg-brand hover:bg-brand-hover text-neutral-950 font-semibold px-6 py-3 text-xs tracking-[0.18em] uppercase transition-colors focus-ring"
+              aria-label={`Learn more about ${program.shortTitle}`}
+              class="text-link mt-4 md:mt-auto md:pt-4 self-start after:absolute after:inset-0 focus-ring"
             >
-              Learn More
+              Learn more <span aria-hidden="true">&rarr;</span>
             </a>
           </article>
         ))}
@@ -219,94 +139,28 @@ const serviceLedHero = true;
     </div>
   </section>
 
-  <section class="bg-neutral-950 py-24 md:py-28">
+  <section class="bg-neutral-950 py-16 md:py-24">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div>
-          <p class="text-xs font-semibold tracking-[0.22em] uppercase text-brand mb-3">
-            Executive Briefings
-          </p>
-          <h2 class="font-serif text-3xl md:text-5xl text-white">Shorts from Sharon</h2>
-        </div>
-        <a
-          href="/videos/"
-          class="inline-flex items-center gap-2 text-brand text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase hover:text-brand-hover transition-colors focus-ring rounded-sm self-start md:self-auto"
-        >
-          <span>View all {videos.length} videos</span>
-          <span aria-hidden="true">&rarr;</span>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 md:gap-6 mb-8 md:mb-12">
+        <h2 class="font-serif text-3xl md:text-5xl text-white">Shorts from Sharon</h2>
+        <a href="/videos/" class="text-link self-start md:self-auto focus-ring">
+          View all {videos.length} videos <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
-
-      <div class="overflow-x-auto md:overflow-visible no-scrollbar -mx-6 px-6 pb-2">
-        <div class="flex gap-6 snap-x snap-mandatory min-w-max md:min-w-0 md:grid md:grid-cols-2 lg:grid-cols-4">
-          {featuredVideos.map((video) => {
-            const localImage = featuredImages[video.slug];
-            const guide = videoGuides[video.slug];
-            const durationBadge = guide ? formatDuration(guide.durationSeconds) : null;
-            return (
-              <a
-                href={`/videos/${video.slug}/`}
-                class="group snap-start shrink-0 w-80 md:w-auto bg-neutral-900 border border-neutral-800 hover:border-brand transition-colors flex flex-col focus-ring"
-              >
-                <div class="relative aspect-video overflow-hidden motion-safe-hover-scale bg-neutral-950">
-                  {localImage ? (
-                    <SiteImage
-                      src={localImage}
-                      alt=""
-                      preset="card"
-                      class="w-full h-full object-cover transition-transform duration-500"
-                    />
-                  ) : (
-                    <img
-                      src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`}
-                      alt=""
-                      loading="lazy"
-                      class="w-full h-full object-cover transition-transform duration-500"
-                    />
-                  )}
-                  <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/70 via-neutral-950/15 to-transparent"></div>
-                  <div class="absolute inset-0 flex items-center justify-center">
-                    <span class="w-12 h-12 rounded-full bg-neutral-950/75 border border-brand/80 text-brand group-hover:bg-brand group-hover:text-neutral-950 transition-all duration-300 flex items-center justify-center shadow-lg">
-                      <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </span>
-                  </div>
-                  {durationBadge && (
-                    <span class="absolute bottom-2.5 right-2.5 bg-neutral-950/85 border border-neutral-700/80 text-neutral-200 text-xs tabular-nums px-2 py-0.5">
-                      {durationBadge}
-                    </span>
-                  )}
-                </div>
-                <div class="p-6 flex-1 flex flex-col">
-                  <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-brand mb-2">
-                    {video.category}
-                  </p>
-                  <h3 class="font-serif text-xl text-white group-hover:text-brand transition-colors mb-5 flex-1">
-                    {video.title}
-                  </h3>
-                  <span class="text-neutral-300 group-hover:text-white text-xs font-semibold tracking-[0.18em] uppercase inline-flex items-center gap-1.5">
-                    <span>Watch lesson</span>
-                    <span aria-hidden="true" class="text-brand">&rarr;</span>
-                  </span>
-                </div>
-              </a>
-            );
-          })}
-        </div>
+      <div class="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {featuredVideos.map((video) => (
+          <VideoCard video={video} image={featuredImages[video.slug]} rowOnMobile />
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="bg-newsletter py-20 md:py-24 border-t border-brand/20" aria-labelledby="newsletter-heading">
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      <p class="text-xs font-semibold tracking-[0.22em] uppercase text-brand mb-4">
-        Executive Psychology Briefing
-      </p>
-      <h2 id="newsletter-heading" class="font-serif text-3xl md:text-5xl text-white mb-6">
+  <section class="bg-newsletter py-16 md:py-20" aria-labelledby="newsletter-heading">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 id="newsletter-heading" class="font-serif text-3xl md:text-5xl text-white mb-5">
         The Psychology Behind Exceptional Leadership
       </h2>
-      <p class="text-white/85 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+      <p class="text-white/90 text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
         Psychological insights on leadership blind spots, derailers, and the mindset shifts that
         separate good leaders from exceptional ones.
       </p>

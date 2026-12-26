@@ -5,36 +5,14 @@ const formId = FLODESK_INLINE_FORM_ID;
 const containerId = `fd-form-${formId}`;
 
 const fieldClass =
-  'w-full sm:w-[230px] h-[50px] px-4 bg-neutral-950/35 border border-white/40 text-white text-sm font-sans placeholder:text-white/70 focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/80 transition-colors';
+  'w-full sm:flex-1 min-w-0 h-[52px] px-4 bg-neutral-950/35 border border-white/60 text-white text-base placeholder:text-white/80 focus:border-brand focus-ring';
 ---
 
 <div class="newsletter-form">
   <form
-    class="flex flex-col sm:flex-row sm:flex-nowrap sm:justify-center gap-3 items-stretch max-w-4xl mx-auto"
+    class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto"
     data-newsletter-fallback
   >
-    <label class="sr-only" for="newsletter-first-name">First name</label>
-    <input
-      id="newsletter-first-name"
-      type="text"
-      name="first_name"
-      placeholder="First name"
-      autocomplete="given-name"
-      maxlength="255"
-      required
-      class={fieldClass}
-    />
-    <label class="sr-only" for="newsletter-last-name">Last name</label>
-    <input
-      id="newsletter-last-name"
-      type="text"
-      name="last_name"
-      placeholder="Last name"
-      autocomplete="family-name"
-      maxlength="255"
-      required
-      class={fieldClass}
-    />
     <label class="sr-only" for="newsletter-email">Email address</label>
     <input
       id="newsletter-email"
@@ -48,7 +26,7 @@ const fieldClass =
     />
     <button
       type="submit"
-      class="h-[50px] px-7 bg-brand text-neutral-950 font-sans font-semibold text-xs tracking-[0.18em] uppercase whitespace-nowrap hover:bg-brand-hover transition-colors focus-ring cursor-pointer"
+      class="btn btn-primary h-[52px] cursor-pointer focus-ring"
     >
       Subscribe
     </button>
@@ -118,22 +96,109 @@ const fieldClass =
 </script>
 
 <style>
-  .newsletter-form :global(.ff-6469910f644615ff2d1ad8ec__title),
-  .newsletter-form :global(.ff-6469910f644615ff2d1ad8ec__subtitle) {
+  /*
+   * Flodesk injects its own form and styles over the fallback above, so the site
+   * styling has to be applied to its markup. Its class names carry the form ID;
+   * the stable hooks are the data-ff-el attributes and the fd-* classes.
+   */
+  .newsletter-form :global([data-ff-el='root'] [class$='__title']),
+  .newsletter-form :global([data-ff-el='root'] [class$='__subtitle']),
+  .newsletter-form :global([data-ff-el='modal-close']) {
     display: none !important;
   }
 
   .newsletter-form :global([data-ff-el='root']),
-  .newsletter-form :global(.ff-6469910f644615ff2d1ad8ec__container),
-  .newsletter-form :global(.ff-6469910f644615ff2d1ad8ec__form) {
+  .newsletter-form :global([data-ff-el='root'] [class$='__container']),
+  .newsletter-form :global([data-ff-el='root'] [data-ff-el='form']) {
     background: transparent !important;
+    font-family: var(--font-sans) !important;
   }
 
-  .newsletter-form :global(.ff-6469910f644615ff2d1ad8ec__form) {
+  .newsletter-form :global([data-ff-el='root'] [data-ff-el='form']) {
+    max-width: 36rem !important;
+    margin: 0 auto !important;
     padding: 0 !important;
   }
 
-  .newsletter-form :global([data-ff-el='modal-close']) {
+  .newsletter-form :global([data-ff-el='root'][data-ff-stage='default'] [data-ff-el='content']) {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+    margin: 0 !important;
+  }
+
+  .newsletter-form :global([data-ff-el='root'] [data-ff-el='fields']) {
+    display: block !important;
+    flex: 1 1 auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  /* Email only: Flodesk marks the name fields optional and email required. */
+  .newsletter-form :global([data-ff-el='root'] .fd-form-group:not(:has(input[required]))) {
     display: none !important;
+  }
+
+  .newsletter-form :global([data-ff-el='root'] .fd-form-group) {
+    max-width: none !important;
+    margin: 0 !important;
+    font-family: var(--font-sans) !important;
+  }
+
+  .newsletter-form :global([data-ff-el='root'] .fd-form-control),
+  .newsletter-form :global([data-ff-el='root'] .fd-form-label) {
+    font-family: var(--font-sans) !important;
+    font-size: 1rem !important;
+    line-height: 1.25rem !important;
+    padding: 15px 16px !important;
+  }
+
+  .newsletter-form :global([data-ff-el='root'] .fd-form-control) {
+    height: 52px !important;
+    background: rgb(10 10 10 / 0.35) !important;
+    border-color: rgb(255 255 255 / 0.6) !important;
+  }
+
+  .newsletter-form :global([data-ff-el='root'] .fd-form-control:focus) {
+    border-color: var(--color-brand) !important;
+  }
+
+  /* Flodesk's default error red is unreadable on burgundy. */
+  .newsletter-form :global([data-ff-el='root'] .fd-form-group.fd-has-error .fd-form-control) {
+    color: #ffc9c0 !important;
+    border-color: #ffc9c0 !important;
+  }
+
+  .newsletter-form :global([data-ff-el='root'] [data-ff-el='error']) {
+    color: #ffc9c0 !important;
+  }
+
+  .newsletter-form :global([data-ff-el='root'] [data-ff-el='footer']) {
+    margin: 0 !important;
+  }
+
+  .newsletter-form :global([data-ff-el='root'] .fd-btn) {
+    width: 100% !important;
+    height: 52px !important;
+    padding: 0 1.75rem !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: var(--color-brand) !important;
+    color: var(--color-neutral-950) !important;
+    font-family: var(--font-sans) !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+  }
+
+  .newsletter-form :global([data-ff-el='root'] .fd-btn:hover) {
+    background: var(--color-brand-hover) !important;
+  }
+
+  @media (min-width: 640px) {
+    .newsletter-form :global([data-ff-el='root'][data-ff-stage='default'] [data-ff-el='content']) {
+      flex-direction: row !important;
+    }
   }
 </style>

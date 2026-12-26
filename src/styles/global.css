@@ -11,10 +11,96 @@
   --color-brand: #d3b167;
   --color-brand-hover: #e0c07a;
   --color-newsletter: #56050f;
+  --color-paper: #f4efe6;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid transparent;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    transition:
+      color 150ms,
+      background-color 150ms,
+      border-color 150ms;
+  }
+
+  .btn-primary {
+    background-color: var(--color-brand);
+    color: var(--color-neutral-950);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-brand-hover);
+  }
+
+  .btn-outline {
+    border-color: var(--color-neutral-500);
+    color: var(--color-white);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+  }
+
+  /* Reserved for one label per page: keep the gold scarce. */
+  .eyebrow {
+    color: var(--color-brand);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    color: var(--color-brand);
+    font-weight: 600;
+    transition: color 150ms;
+  }
+
+  .text-link:hover {
+    color: var(--color-brand-hover);
+  }
+
+  /* Light sections: gold is too pale on paper, so accents switch to burgundy. */
+  .on-paper {
+    background-color: var(--color-paper);
+    color: var(--color-neutral-800);
+  }
+
+  .on-paper .text-link {
+    color: var(--color-newsletter);
+  }
+
+  .on-paper .text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -46,6 +132,10 @@ html {
 .focus-ring:focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
+}
+
+.on-paper .focus-ring:focus-visible {
+  outline-color: var(--color-newsletter);
 }
 
 .no-scrollbar {

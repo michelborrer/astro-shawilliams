@@ -2,8 +2,8 @@
 import { EMAIL } from '../lib/links';
 
 const fieldClass =
-  'w-full px-4 py-3 bg-neutral-950 border border-neutral-700 text-white placeholder:text-neutral-500 focus:border-brand focus:outline-none focus-ring';
-const labelClass = 'block text-xs tracking-widest uppercase text-neutral-400 mb-2';
+  'w-full px-4 py-3 bg-neutral-950 border border-neutral-500 text-base text-white placeholder:text-neutral-500 focus:border-brand focus:outline-none focus-ring';
+const labelClass = 'block font-semibold text-neutral-100 mb-1.5';
 ---
 
 <form class="space-y-5" data-contact-form novalidate>
@@ -39,7 +39,7 @@ const labelClass = 'block text-xs tracking-widest uppercase text-neutral-400 mb-
   </div>
 
   <div>
-    <label class={labelClass} for="contact-phone">Phone <span class="normal-case tracking-normal">(optional)</span></label>
+    <label class={labelClass} for="contact-phone">Phone <span class="font-normal text-neutral-300">(optional)</span></label>
     <input
       id="contact-phone"
       name="phone"
@@ -51,7 +51,7 @@ const labelClass = 'block text-xs tracking-widest uppercase text-neutral-400 mb-
   </div>
 
   <div>
-    <label class={labelClass} for="contact-organisation">Organisation <span class="normal-case tracking-normal">(optional)</span></label>
+    <label class={labelClass} for="contact-organisation">Organisation <span class="font-normal text-neutral-300">(optional)</span></label>
     <input
       id="contact-organisation"
       name="organisation"
@@ -90,7 +90,7 @@ const labelClass = 'block text-xs tracking-widest uppercase text-neutral-400 mb-
   <button
     type="submit"
     data-contact-submit
-    class="w-full bg-brand hover:bg-brand-hover text-neutral-950 font-semibold px-8 py-3 text-sm tracking-widest uppercase transition-colors focus-ring disabled:opacity-60"
+    class="btn btn-primary w-full cursor-pointer focus-ring disabled:opacity-60"
   >
     Send enquiry
   </button>

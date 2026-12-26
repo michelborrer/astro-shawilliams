@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import footerAccent from '../assets/images/footer-red.png';
+import { CALENDLY_URL, EMAIL, MAILTO_ENQUIRY } from '../lib/links';
+
+const pages = [
+  { href: '/about-sharon/', label: 'About Sharon' },
+  { href: '/coaching/', label: 'Coaching' },
+  { href: '/videos/', label: 'Videos' },
+  { href: '/get-in-touch/', label: 'Get in touch' },
+];
+
+const linkClass =
+  'inline-flex items-center min-h-11 text-neutral-200 hover:text-brand transition-colors focus-ring';
+const socialClass =
+  'inline-flex items-center justify-center w-11 h-11 rounded-full border border-neutral-700 text-neutral-200 hover:border-brand hover:text-brand transition-colors focus-ring';
+---
+
+<footer class="bg-neutral-950 border-t border-neutral-800">
+  <div class="max-w-7xl mx-auto px-6 py-12 md:py-16 grid gap-10 md:grid-cols-12">
+    <div class="md:col-span-6">
+      <p class="font-serif text-2xl md:text-3xl text-white">Sharon Williams</p>
+      <p class="mt-1 text-neutral-300">Registered Psychologist and executive coach</p>
+      <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-6 w-full sm:w-auto focus-ring">
+        Book a complimentary consultation
+      </a>
+      <div class="mt-8 flex items-center gap-5">
+        <ul class="flex items-center gap-2.5" aria-label="Social media">
+          <li>
+            <a href="https://au.linkedin.com/in/sharon-williams-65096b8" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class={socialClass}>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/channel/UCB0oD6fi8Tb3xvp9aFtmIhQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class={socialClass}>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.12-2.13C19.5 3.7 12 3.7 12 3.7s-7.5 0-9.38.37A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.12 2.13C4.5 20.3 12 20.3 12 20.3s7.5 0 9.38-.37a3 3 0 0 0 2.12-2.13A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.57V8.43L15.84 12l-6.09 3.57z"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/sharon_williams_psychologist/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class={socialClass}>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect>
+                <circle cx="12" cy="12" r="4.5"></circle>
+                <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/sharonwilliamspsychologist" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class={socialClass}>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14.5 8.25h-2.1c-.7 0-.9.32-.9.86v1.52h2.85l-.38 2.86h-2.47V21h-2.95v-7.51H7.5v-2.86h1.05V8.8c0-2.5 1.22-3.87 3.84-3.87.76 0 1.68.08 2.11.11v3.21z"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+        <Image src={footerAccent} alt="" class="hidden sm:block w-24 h-auto" />
+      </div>
+    </div>
+
+    <nav class="md:col-span-3" aria-label="Footer">
+      <ul class="grid grid-cols-2 md:grid-cols-1 gap-x-6">
+        {pages.map((page) => (
+          <li><a href={page.href} class={linkClass}>{page.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <ul class="md:col-span-3">
+      <li><a href="tel:+610409377653" class={linkClass}>+61 409 377 653</a></li>
+      <li><a href={MAILTO_ENQUIRY} class={linkClass}>{EMAIL}</a></li>
+    </ul>
+  </div>
+
+  <div class="border-t border-neutral-800">
+    <div class="max-w-7xl mx-auto px-6 py-4 text-sm text-neutral-400 flex flex-wrap justify-between items-center gap-x-6">
+      <p>&copy; 2026 Sharon Williams Psychologist. All Rights Reserved.</p>
+      <a href="/privacy-policy/" class="inline-flex items-center min-h-11 hover:text-white transition-colors focus-ring">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
